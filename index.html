@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поток: канбан-доска</title>
+<meta name="claude:search" content="Канбан-доска: колонки с карточками, которые перетаскивают мышью или пальцем, метки, сроки, чек-листы, пределы для колонок, несколько досок и отмена. Яркое цветное поле, светлые колонки. Kanban board, Trello.">
+<meta name="description" content="Канбан-доска с перетаскиванием пальцем, сроками, метками, чек-листами и отменой любого действия.">
+<meta property="og:title" content="Поток: канбан-доска">
+<meta property="og:description" content="Канбан-доска с перетаскиванием пальцем, сроками, метками, чек-листами и отменой любого действия.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><h1><button type="button" aria-label="Доски и настройки"><span></span><i data-icon="down"></i></button></h1><div class="find"><input class="in" type="search" id="search" placeholder="Найти карточку" aria-label="Найти карточку"><select class="in" id="filter" aria-label="Показать только"><option value="">Все</option><option value="late">Просрочены</option><option value="week">Срок до недели</option></select></div><button type="button" class="ib" id="undo" aria-label="Отменить" data-icon="undo"></button><button type="button" class="ib" id="redo" aria-label="Повторить" style="transform:scaleX(-1)" data-icon="undo"></button></header>
+<main class="board" aria-label="Доска"></main>
+<dialog id="card" aria-label="Карточка"><form onsubmit="return false"><div class="row" style="flex-wrap:nowrap"><input class="in title" id="cTitle" maxlength="300" aria-label="Название"><button type="button" class="ib" data-close aria-label="Закрыть" data-icon="close"></button></div><div><p class="h3">Метки</p><div class="pick" id="cLabels"></div></div><div class="two"><label class="lab">Колонка<select class="in" id="cCol"></select></label><label class="lab">Срок<input class="in" type="date" id="cDue"></label></div><label class="lab">Описание<textarea class="in" id="cText" rows="4" maxlength="10000"></textarea></label><div><p class="h3">Чек-лист</p><div class="prog"><i></i></div><ul class="todo"></ul><div class="row" style="flex-wrap:nowrap"><input class="in" id="cNew" placeholder="Новый пункт" maxlength="300" aria-label="Новый пункт"><button type="button" class="btn" id="cAdd" aria-label="Добавить пункт" data-icon="plus"></button></div></div><div class="row"><button type="button" class="btn main" data-close>Готово</button><button type="button" class="btn" id="cCopy" data-icon="copy">Копия</button><button type="button" class="btn bad" id="cDel" data-icon="trash">Удалить</button></div></form></dialog>
+<dialog id="col" aria-labelledby="hk"><div class="dh"><h2 id="hk">Колонка</h2><button type="button" class="ib" data-close aria-label="Закрыть" data-icon="close"></button></div><div class="two"><label class="lab">Название<input class="in" id="kName" maxlength="60"></label><label class="lab">Предел карточек<input class="in" id="kLimit" type="number" min="0" max="99" placeholder="нет"></label></div><div class="row" style="margin-top:16px"><button type="button" class="btn main" data-close>Готово</button><button type="button" class="ib" id="kLeft" aria-label="Сдвинуть влево" data-icon="left"></button><button type="button" class="ib" id="kRight" aria-label="Сдвинуть вправо" data-icon="right"></button><button type="button" class="btn bad" id="kDel" data-icon="trash">Удалить</button></div></dialog>
+<dialog id="boards" aria-labelledby="hb"><div class="dh"><h2 id="hb">Доски</h2><button type="button" class="ib" data-close aria-label="Закрыть" data-icon="close"></button></div><div class="boards"></div><button type="button" class="btn line" id="bNew" data-icon="plus">Новая доска</button><div style="margin:22px 0 14px;display:grid;gap:14px"><label class="lab">Название этой доски<input class="in" id="bName" maxlength="80"></label><div class="pick" id="bColors" role="radiogroup" aria-label="Цвет доски"></div></div><div class="row"><button type="button" class="btn" id="bSave" data-icon="download">Сохранить в файл</button><button type="button" class="btn" id="bLoad" data-icon="upload">Загрузить</button><button type="button" class="btn bad" id="bDel" data-icon="trash">Удалить доску</button></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
